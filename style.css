@@ -1,0 +1,98 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #00d4ff, #020024);
+  color: #fff;
+  perspective: 1000px;
+}
+
+/* Glass card */
+.glass {
+  backdrop-filter: blur(18px);
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* iOS depth effect */
+.depth {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Clock card */
+.clock-container {
+  padding: 30px;
+  border-radius: 26px;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.4),
+    inset 0 0 20px rgba(255,255,255,0.15);
+}
+
+/* Time */
+.time {
+  font-size: 48px;
+  letter-spacing: 3px;
+  transform: translateZ(40px);
+  text-shadow: 0 0 20px #00fff0;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .time { font-size: 72px; }
+}
+
+/* AM PM */
+.ampm {
+  margin-top: 4px;
+  opacity: 0.85;
+  transform: translateZ(30px);
+}
+
+/* Date */
+.date {
+  margin-top: 12px;
+  opacity: 0.85;
+  transform: translateZ(25px);
+}
+
+/* Button */
+.toggle {
+  margin-top: 20px;
+  padding: 10px 26px;
+  border-radius: 30px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #00fff0, #00c3ff);
+  color: #000;
+  box-shadow: 0 8px 25px rgba(0,255,255,0.5);
+  transform: translateZ(35px);
+}
+
+/* Floating particles */
+.particles span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 0; }
+  to { transform: translateY(-10vh); opacity: 0.8; }
+}

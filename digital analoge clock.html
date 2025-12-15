@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Analoge Clock</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f2027;
+      color: #02f5fd;
+    }
+
+    body.light {
+      background: #f4f4f4;
+      color: #222;
+    }
+
+    .clock-container {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px 50px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+    }
+
+    body.light .clock-container {
+      background: #fff;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .time {
+      font-size: 64px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-shadow: 0 0 10px #00fff0, 0 0 20px #00fff0;
+    }
+
+    body.light .time {
+      text-shadow: none;
+    }
+
+    .date {
+      margin-top: 10px;
+      font-size: 20px;
+      opacity: 0.9;
+    }
+
+    .toggle {
+      margin-top: 20px;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      background: #00fff0;
+      color: #000;
+      font-weight: bold;
+    }
+
+    body.light .toggle {
+      background: #222;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="clock-container">
+    <div class="time" id="time">00:00:00</div>
+    <div class="date" id="date">Loading...</div>
+    <button class="toggle" onclick="toggleMode()">Dark / Light</button>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date(); // Date()
+
+      let h = now.getHours();
+      let m = now.getMinutes();
+      let s = now.getSeconds();
+
+      h = h < 10 ? '0' + h : h;
+      m = m < 10 ? '0' + m : m;
+      s = s < 10 ? '0' + s : s;
+
+      document.getElementById('time').innerHTML = `${h}:${m}:${s}`;
+
+      const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      document.getElementById('date').innerHTML = now.toLocaleDateString('en-IN', options);
+    }
+
+    function toggleMode() {
+      document.body.classList.toggle('light');
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000); // setInterval()
+  </script>
+
+</body>
+</html>
